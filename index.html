@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're Invited! 🎂 Magical Birthday Celebration 💖</title>
+  <meta name="description"
+    content="A cute and special personalized birthday invitation filled with love, laughter and surprises!">
+
+  <!-- Google Fonts: Fredoka & Quicksand for soft, cute, rounded aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Sacramento&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+</head>
+
+<body>
+
+  <!-- Fullscreen Particle & Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Ambient Floating Background Elements (Hearts, Stars, Clouds) -->
+  <div class="ambient-bg" aria-hidden="true" id="ambient-bg"></div>
+
+  <!-- Music Controller Floating Pill -->
+  <aside class="music-pill" id="music-pill" aria-label="Audio Controls">
+    <button class="music-btn" id="music-btn" title="Toggle Background Music (Cute Music Box)">
+      <span class="music-icon" id="music-icon">🎵</span>
+      <span class="music-label" id="music-label">Music: Off</span>
+      <span class="sound-wave" id="sound-wave">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- 1. WELCOME SCREEN - GIFT OPENING ANIMATION -->
+  <!-- ========================================== -->
+  <section class="screen gift-screen active" id="gift-screen">
+    <div class="gift-container">
+
+      <!-- Cute Floating Sparkle Accents -->
+      <div class="sparkle-spark sp-1">✨</div>
+      <div class="sparkle-spark sp-2">💖</div>
+      <div class="sparkle-spark sp-3">⭐</div>
+      <div class="sparkle-spark sp-4">🌸</div>
+      <div class="sparkle-spark sp-5">🎈</div>
+
+      <header class="gift-header">
+        <span class="badge-pill">💌 Secret Surprise</span>
+        <h1 class="gift-title">You've Got a Special Invitation! 💌</h1>
+        <p class="gift-subtitle">A special birthday package arrived just for you. Untie the ribbon and see what's
+          inside!</p>
+      </header>
+
+      <!-- 3D Interactive Gift Box -->
+      <div class="gift-box-wrapper" id="gift-box-wrapper" role="button" tabindex="0"
+        aria-label="Open Birthday Gift Box">
+        <!-- Floating Gift Tag -->
+        <div class="gift-tag">
+          <span>For Someone Special 💖</span>
+        </div>
+
+        <div class="gift-box" id="gift-box">
+          <!-- Gift Lid with Fluffy Bow -->
+          <div class="gift-lid" id="gift-lid">
+            <div class="bow-wrap">
+              <div class="bow bow-left"></div>
+              <div class="bow bow-right"></div>
+              <div class="bow-center"></div>
+              <div class="ribbon-tail tail-left"></div>
+              <div class="ribbon-tail tail-right"></div>
+            </div>
+            <div class="lid-stripe"></div>
+          </div>
+          <!-- Gift Box Body -->
+          <div class="gift-body">
+            <div class="box-ribbon-v"></div>
+            <div class="box-ribbon-h"></div>
+            <div class="box-glow"></div>
+            <!-- Sparkles burst from inside -->
+            <div class="box-burst-burst" id="box-burst"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gift-action-wrap">
+        <button class="cute-btn btn-primary btn-pulse" id="open-gift-btn">
+          <span class="btn-text">Open Your Gift 🎁</span>
+          <span class="btn-sparkles">✨</span>
+        </button>
+        <p class="hint-text">Tap the box or click the button to unwrap!</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 2. MAIN INVITATION CONTENT SCREEN          -->
+  <!-- ========================================== -->
+  <main class="main-content hidden" id="main-content">
+
+    <!-- Top Floating Balloons Decor -->
+    <div class="balloons-decor" aria-hidden="true">
+      <div class="balloon b-pink b-1">🎈</div>
+      <div class="balloon b-purple b-2">🎈</div>
+      <div class="balloon b-cream b-3">🎈</div>
+      <div class="balloon b-pink b-4">🎈</div>
+      <div class="balloon b-purple b-5">🎈</div>
+    </div>
+
+    <!-- INVITATION HERO CARD -->
+    <section class="card-section" id="invitation-card-section">
+      <div class="invitation-card" id="invitation-card">
+
+        <!-- Cute decorative envelope top seal -->
+        <div class="card-seal" title="Birthday Seal">
+          <span>🎂</span>
+        </div>
+
+        <header class="card-header text-center">
+          <span class="sub-badge">✨ You're Cordially Invited ✨</span>
+          <h2 class="hero-title">You're Invited! 🎉</h2>
+          <p class="hero-desc">
+            Let's celebrate a special day filled with happiness, laughter and unforgettable memories!
+          </p>
+        </header>
+
+        <!-- Cute Birthday Cake Illustration with Interactive Blow-out Candles -->
+        <div class="cake-container" id="cake-container" title="Click candles to make a wish!">
+          <div class="cake-decor-note">
+            <span>✨ Click candles to make a wish & blow them out! ✨</span>
+          </div>
+
+          <div class="birthday-cake" id="birthday-cake">
+            <!-- Candles Layer -->
+            <div class="candles-row" id="candles-row">
+              <div class="candle candle-1">
+                <div class="flame" id="flame-1"></div>
+                <div class="wick"></div>
+                <div class="candle-stick stripe-pink"></div>
+              </div>
+              <div class="candle candle-2">
+                <div class="flame" id="flame-2"></div>
+                <div class="wick"></div>
+                <div class="candle-stick stripe-purple"></div>
+              </div>
+              <div class="candle candle-3">
+                <div class="flame" id="flame-3"></div>
+                <div class="wick"></div>
+                <div class="candle-stick stripe-cream"></div>
+              </div>
+            </div>
+
+            <!-- Cake Top Tier -->
+            <div class="cake-tier tier-top">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="sprinkles">
+                <i class="sp-dot d1"></i><i class="sp-dot d2"></i><i class="sp-dot d3"></i><i class="sp-dot d4"></i>
+              </div>
+            </div>
+
+            <!-- Cake Middle Tier -->
+            <div class="cake-tier tier-mid">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="sprinkles">
+                <i class="sp-dot d5"></i><i class="sp-dot d6"></i><i class="sp-dot d7"></i><i class="sp-dot d8"></i>
+              </div>
+            </div>
+
+            <!-- Cake Base Tier -->
+            <div class="cake-tier tier-base">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="sprinkles">
+                <i class="sp-dot d9"></i><i class="sp-dot d10"></i><i class="sp-dot d11"></i><i class="sp-dot d12"></i>
+              </div>
+            </div>
+
+            <!-- Cake Stand Platter -->
+            <div class="cake-stand"></div>
+          </div>
+
+          <div class="wish-toast hidden" id="wish-toast">
+            🌟 <strong>Wish Made!</strong> May all your sweetest dreams come true! 💖
+          </div>
+        </div>
+
+        <!-- Birthday Details Grid -->
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-icon-wrap icon-star">
+              <span>👑</span>
+            </div>
+            <div class="detail-info">
+              <span class="detail-label">Birthday Star</span>
+              <h3 class="detail-value" id="display-person-name">Sophia</h3>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon-wrap icon-calendar">
+              <span>📅</span>
+            </div>
+            <div class="detail-info">
+              <span class="detail-label">Date</span>
+              <h3 class="detail-value" id="display-event-date">Saturday, Dec 12, 2026</h3>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon-wrap icon-time">
+              <span>⏰</span>
+            </div>
+            <div class="detail-info">
+              <span class="detail-label">Time</span>
+              <h3 class="detail-value" id="display-event-time">5:30 PM Onwards</h3>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon-wrap icon-location">
+              <span>📍</span>
+            </div>
+            <div class="detail-info">
+              <span class="detail-label">Venue</span>
+              <h3 class="detail-value" id="display-venue-name">The Secret Blossom Garden Cafe</h3>
+              <p class="detail-sub" id="display-venue-address">124 Cherry Blossom Lane, Downtown</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personalized Birthday Message -->
+        <div class="personal-message-box">
+          <div class="quote-mark">“</div>
+          <p class="personal-message-text" id="display-personal-message">
+            I am turning another year bolder, brighter, and happier! The greatest gift I could ask for is having all my
+            favorite people in one room sharing laughs, sweet treats, and creating warm memories together. Can't wait to
+            see your radiant smile!
+          </p>
+          <div class="message-signature">
+            With all my love & hugs, <br>
+            <strong id="display-signature-name">Sophia 💕</strong>
+          </div>
+        </div>
+
+        <!-- Add to Calendar Action -->
+        <div class="calendar-action text-center">
+          <button class="cute-btn btn-secondary btn-sm" id="calendar-btn">
+            <span>📅 Add to Google Calendar</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. BIRTHDAY COUNTDOWN SECTION              -->
+    <!-- ========================================== -->
+    <section class="section countdown-section" id="countdown-section">
+      <div class="section-container">
+        <header class="section-header text-center">
+          <span class="badge-pill">⏳ Ticking Away</span>
+          <h2 class="section-title">The Celebration Begins In...</h2>
+          <p class="section-subtitle">Get your party outfit ready, the magic is almost here!</p>
+        </header>
+
+        <!-- Countdown Timer Display -->
+        <div class="countdown-wrapper" id="countdown-wrapper">
+          <div class="time-block">
+            <div class="time-card">
+              <span class="time-num" id="cd-days">00</span>
+            </div>
+            <span class="time-unit">Days</span>
+          </div>
+
+          <div class="time-separator">:</div>
+
+          <div class="time-block">
+            <div class="time-card">
+              <span class="time-num" id="cd-hours">00</span>
+            </div>
+            <span class="time-unit">Hours</span>
+          </div>
+
+          <div class="time-separator">:</div>
+
+          <div class="time-block">
+            <div class="time-card">
+              <span class="time-num" id="cd-minutes">00</span>
+            </div>
+            <span class="time-unit">Minutes</span>
+          </div>
+
+          <div class="time-separator">:</div>
+
+          <div class="time-block">
+            <div class="time-card">
+              <span class="time-num" id="cd-seconds">00</span>
+            </div>
+            <span class="time-unit">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Celebration Time Banner (shows when countdown hits 0) -->
+        <div class="celebration-banner hidden" id="celebration-banner">
+          <div class="banner-content">
+            <span class="banner-party-icon">🎉🥳🎂</span>
+            <h3>It's Celebration Time! 🎉</h3>
+            <p>Today is the special day! Let the party begin and the joy overflow!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. RSVP SECTION                            -->
+    <!-- ========================================== -->
+    <section class="section rsvp-section" id="rsvp-section">
+      <div class="section-container">
+        <div class="rsvp-card">
+          <header class="text-center">
+            <span class="badge-pill">💌 Save Your Spot</span>
+            <h2 class="section-title">Will You Join the Celebration?</h2>
+            <p class="section-subtitle">Your presence would make this day even more special!</p>
+          </header>
+
+          <!-- RSVP Interactive Buttons -->
+          <div class="rsvp-buttons" id="rsvp-buttons">
+            <button class="cute-btn btn-rsvp-yes" id="rsvp-yes-btn">
+              <span class="btn-emoji">🎉</span>
+              <span class="btn-text">Yes! I'll Be There ❤️</span>
+            </button>
+            <button class="cute-btn btn-rsvp-no" id="rsvp-no-btn">
+              <span class="btn-emoji">🥺</span>
+              <span class="btn-text">Sorry, Can't Make It</span>
+            </button>
+          </div>
+
+          <!-- RSVP Status Message Container -->
+          <div class="rsvp-feedback-card hidden" id="rsvp-feedback-card">
+            <div class="rsvp-feedback-inner" id="rsvp-feedback-content">
+              <!-- Dynamically populated -->
+            </div>
+            <button class="btn-change-rsvp" id="btn-change-rsvp">Change My Response</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. FEEDBACK FORM SECTION                   -->
+    <!-- ========================================== -->
+    <section class="section feedback-section" id="feedback-section">
+      <div class="section-container">
+        <div class="feedback-card">
+
+          <header class="text-center">
+            <span class="badge-pill">💬 Guestbook</span>
+            <h2 class="section-title">A Little Note for Us 💖</h2>
+            <p class="section-subtitle">Tell us what you think about this invitation!</p>
+          </header>
+
+          <!-- The Feedback Form -->
+          <form class="feedback-form" id="feedback-form" novalidate>
+
+            <!-- Field 1: Name -->
+            <div class="form-group">
+              <label for="fb-name" class="form-label">
+                <span>Your Name</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="fb-name" name="guestName" class="cute-input" placeholder="e.g. Jessica or Alex"
+                  required maxlength="60" autocomplete="name">
+              </div>
+              <span class="form-error-msg" id="name-error">Please enter your sweet name ✨</span>
+            </div>
+
+            <!-- Field 2: Interactive Star Rating -->
+            <div class="form-group">
+              <label class="form-label">
+                <span>How do you like this invitation?</span> <span class="required-star">*</span>
+              </label>
+              <div class="star-rating-widget" id="star-rating-widget" role="radiogroup" aria-label="Invitation Rating">
+                <button type="button" class="star-btn" data-value="1" aria-label="1 Star: Cute">⭐</button>
+                <button type="button" class="star-btn" data-value="2" aria-label="2 Stars: Lovely">⭐</button>
+                <button type="button" class="star-btn" data-value="3" aria-label="3 Stars: Adorable">⭐</button>
+                <button type="button" class="star-btn" data-value="4" aria-label="4 Stars: Magical">⭐</button>
+                <button type="button" class="star-btn" data-value="5" aria-label="5 Stars: Pure Perfection">⭐</button>
+              </div>
+              <div class="rating-descriptor" id="rating-descriptor">Tap a star to rate! ⭐</div>
+              <span class="form-error-msg" id="rating-error">Please choose a star rating ✨</span>
+            </div>
+
+            <!-- Field 3: Feedback -->
+            <div class="form-group">
+              <label for="fb-message" class="form-label">
+                <span>Your Feedback</span> <span class="required-star">*</span>
+              </label>
+              <div class="input-wrapper">
+                <textarea id="fb-message" name="guestFeedback" class="cute-textarea" rows="3"
+                  placeholder="What do you think of this cute invite? Any songs or ideas you'd love?" required
+                  maxlength="500"></textarea>
+              </div>
+              <span class="form-error-msg" id="feedback-error">Please share a quick thought or note ✨</span>
+            </div>
+
+            <!-- Field 4: Wishes (Optional) -->
+            <div class="form-group">
+              <label for="fb-wishes" class="form-label">
+                <span>Any Birthday Wishes or Special Messages? 🎂 (Optional)</span>
+              </label>
+              <div class="input-wrapper">
+                <textarea id="fb-wishes" name="guestWishes" class="cute-textarea" rows="3"
+                  placeholder="Drop warm wishes, loving thoughts, or secret party jokes here..."
+                  maxlength="500"></textarea>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-submit-wrap text-center">
+              <button type="submit" class="cute-btn btn-primary btn-submit" id="submit-feedback-btn">
+                <span>Send Feedback 💌</span>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Feedback Success Cute Card -->
+          <div class="feedback-success-card hidden" id="feedback-success-card">
+            <div class="success-icon-bounce">💖✨</div>
+            <h3 class="success-title">Thank You!</h3>
+            <p class="success-message">
+              Thank you for your lovely feedback! Your words made our day special! ❤️
+            </p>
+            <button class="cute-btn btn-secondary btn-sm" id="btn-submit-another">
+              <span>Send Another Note 📝</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. FOOTER & ADMIN ACCESS                   -->
+    <!-- ========================================== -->
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p class="footer-love">
+          Made with Love <span class="heart-pulse">❤️</span> Just for You
+        </p>
+        <p class="footer-sub">A magical birthday celebration is waiting for us!</p>
+
+        <div class="footer-admin-link">
+          <button class="admin-toggle-btn" id="open-admin-btn" title="Owner Admin Panel">
+            <span>🔒 Admin View</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 7. FEEDBACK ADMIN MODAL                    -->
+  <!-- ========================================== -->
+  <div class="admin-modal-backdrop hidden" id="admin-modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="admin-title">
+    <div class="admin-modal-card">
+      <header class="admin-modal-header">
+        <div class="admin-header-title">
+          <span class="admin-icon">👑</span>
+          <div>
+            <h2 id="admin-title">Birthday Host Admin Panel</h2>
+            <p class="admin-sub">View and manage guest RSVP & feedback responses</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="close-admin-btn" aria-label="Close Admin Modal">✕</button>
+      </header>
+
+      <!-- Admin Passcode Screen (Simple Protection) -->
+      <div class="admin-pass-box" id="admin-pass-box">
+        <div class="pass-info text-center">
+          <span class="pass-lock">🔐</span>
+          <h3>Host Passcode Required</h3>
+          <p>Please enter the host PIN code to view private guest notes.</p>
+          <div class="pass-input-row">
+            <input type="password" id="admin-pin-input" class="cute-input pin-input"
+              placeholder="Enter PIN (Default: 1234)" maxlength="8">
+            <button class="cute-btn btn-primary btn-sm" id="admin-pin-submit">Unlock 🔓</button>
+          </div>
+          <p class="pass-hint"><em>Default test PIN is <strong>1234</strong> (Customizable in script.js)</em></p>
+          <span class="form-error-msg" id="pin-error">Incorrect PIN! Please try again.</span>
+        </div>
+      </div>
+
+      <!-- Admin Content View -->
+      <div class="admin-main-panel hidden" id="admin-main-panel">
+
+        <!-- Quick Stats Cards -->
+        <div class="admin-stats-row">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-total-notes">0</span>
+            <span class="stat-label">Feedback Notes</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-avg-rating">0.0</span>
+            <span class="stat-label">Avg Rating ⭐</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-rsvp-status">-</span>
+            <span class="stat-label">Your Saved RSVP</span>
+          </div>
+        </div>
+
+        <!-- Supabase & LocalStorage Notice -->
+        <div class="admin-storage-notice">
+          <span class="notice-icon">ℹ️</span>
+          <div class="notice-text">
+            <strong>Storage Notice:</strong> Guest feedback and RSVP responses are currently saved in this browser's
+            <code>localStorage</code>. For a multi-user production deployment, this data structure is ready for
+            <strong>Supabase</strong> or Firebase integration.
+          </div>
+        </div>
+
+        <!-- Action Bar: Export & Clear -->
+        <div class="admin-actions-bar">
+          <div class="actions-left">
+            <button class="action-pill-btn" id="btn-export-csv" title="Download spreadsheet of feedback">
+              📥 Export CSV
+            </button>
+            <button class="action-pill-btn" id="btn-export-json" title="Download raw JSON data">
+              📄 Export JSON
+            </button>
+          </div>
+          <div class="actions-right">
+            <button class="action-pill-btn btn-danger-pill" id="btn-clear-all" title="Clear all local feedback">
+              🗑️ Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Entries Table/List -->
+        <div class="admin-list-wrap">
+          <div class="admin-list-header">
+            <h4>Guest Feedback List (<span id="admin-entry-count">0</span>)</h4>
+          </div>
+
+          <div class="admin-entries-container" id="admin-entries-container">
+            <!-- Dynamically populated or empty state -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Entry Point -->
+  <script src="script.js"></script>
+</body>
+
+</html>
